@@ -110,7 +110,10 @@ export function Nav({ minimal = false }: { minimal?: boolean }) {
   }, [resOpen]);
 
   useEffect(() => {
-    if (resOpen) setResLoading(true);
+    if (resOpen) {
+      setResLoading(true);
+      trackReservationStart();
+    }
   }, [resOpen]);
 
   useEffect(() => {
