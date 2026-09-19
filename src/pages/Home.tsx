@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Menu, X, ArrowRight, ChevronLeft, ChevronRight, Plus, Minus, Instagram, Facebook } from "lucide-react";
+import { trackReservationStart } from "@/lib/analytics";
 import SEO from "@/components/SEO";
 import { seoConfig } from "@/lib/seoData";
 import WeeklyCarousel from "@/components/WeeklyCarousel";
