@@ -1,0 +1,742 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   SOL 9 DESIGN SYSTEM
+   Premium-casual urban hospitality · Warm · Confident · Grown-up
+   
+   CRITICAL: Bronze is the HIGHLIGHT (5%), not the base.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COLOR PALETTE
+   
+   Ratios:
+   - 60-65% Deep Navy / Charcoal (primary surface, text on light)
+   - 25-30% Off-white / Sand (secondary surface, text on dark)
+   - 10% Dark Green (accent details, banquette, plants)
+   - 5% Bronze / Copper (highlight ONLY: underlines, corner rules, focus rings)
+   
+   BRAND HEX VALUES (SOL9 Guidelines 2026):
+   ┌─────────────┬───────────────────────────────────────────────┐
+   │ Navy        │ #2D3B50 (primary) | #1A2433 (deep/charcoal)   │
+   │ Ivory       │ #EDE8DC (off-white background)                │
+   │ Cream       │ #F5F1E8 (card surface)                        │
+   │ Sand        │ #C8B99A (midtone terroir)                     │
+   │ Gold / Oro  │ #9B7A40 (accent — warmth & luxury)            │
+   │ Olive       │ #6D7354 (earthy depth)                        │
+   └─────────────┴───────────────────────────────────────────────┘
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  :root {
+    /* ─────────────────────────────────────────────────────────────────────
+       CORE PALETTE (HSL)
+       ───────────────────────────────────────────────────────────────────── */
+    
+    /* Navy: 60-65% of visual weight — SOL9 authority */
+    --navy-deep: 216 33% 15%;          /* #1A2433 charcoal / evening mode */
+    --navy: 213 28% 25%;               /* #2D3B50 primary brand */
+    --navy-muted: 213 26% 31%;         /* #3a4a63 */
+
+    /* Ivory / Cream / Sand: 25-30% of visual weight */
+    --off-white: 42 30% 90%;           /* #EDE8DC ivory (kept token name) */
+    --ivory: 42 30% 90%;               /* #EDE8DC */
+    --cream: 42 38% 94%;               /* #F5F1E8 card surface */
+    --sand: 40 32% 69%;                /* #C8B99A midtone terroir */
+    --stone: 40 22% 78%;               /* softened stone tone */
+
+    /* Olive: 10% earthy accent (kept green/forest tokens as aliases) */
+    --green-deep: 72 16% 32%;          /* deeper olive */
+    --forest: 72 16% 39%;              /* #6D7354 olive */
+    --olive: 72 16% 39%;               /* #6D7354 */
+
+    /* Gold / Oro: 5% HIGHLIGHT ONLY (bronze token kept as alias) */
+    --gold: 38 42% 43%;                /* #9B7A40 accent — warmth & luxury */
+    --oro: 35 42% 43%;                 /* #9B7240 warm Italian gold */
+    --bronze: 38 42% 43%;              /* alias → gold */
+    --copper: 35 42% 43%;              /* alias → oro */
+    
+    /* Status colors */
+    --held: 38 92% 50%;                /* Amber/gold for held status */
+    --held-light: 48 96% 89%;          /* Light amber background */
+    
+    /* ─────────────────────────────────────────────────────────────────────
+       SEMANTIC TOKENS
+       ───────────────────────────────────────────────────────────────────── */
+    
+    /* Light mode (sand/off-white surfaces) */
+    --background: var(--off-white);
+    --foreground: var(--navy);
+    
+    --surface: var(--cream);
+    --surface-raised: var(--sand);
+    
+    --card: var(--cream);
+    --card-foreground: var(--navy);
+    
+    --popover: var(--off-white);
+    --popover-foreground: var(--navy);
+    
+    --primary: var(--navy);
+    --primary-foreground: var(--off-white);
+    
+    --secondary: var(--sand);
+    --secondary-foreground: var(--navy);
+    
+    --muted: var(--stone);
+    --muted-foreground: 214 12% 45%;
+    
+    --accent: var(--forest);
+    --accent-foreground: var(--off-white);
+    
+    /* Bronze: used ONLY for highlights */
+    --highlight: var(--bronze);
+    --highlight-muted: var(--copper);
+    
+    --destructive: 0 55% 45%;
+    --destructive-foreground: var(--off-white);
+    
+    --border: 40 18% 78%;
+    --border-subtle: 40 22% 85%;
+    --input: var(--sand);
+    --ring: var(--bronze);
+    
+    --radius: 2px;
+    
+    /* ─────────────────────────────────────────────────────────────────────
+       TYPOGRAPHY
+       
+      Display: Cormorant Infant - strong serif, editorial weight
+      Secondary: Cormorant Infant - refined editorial headings
+      Body: Fraunces - warm serif for prose and long-form copy
+      UI: Jost - clean sans-serif for labels, buttons, and meta
+       ───────────────────────────────────────────────────────────────────── */
+    
+    /* Brand type system: Cormorant Infant (display / web-ready Bodoni Cyrillic),
+       Cormorant Infant (secondary), Fraunces (long-form serif voice), Jost (UI/labels). */
+    --font-display: 'Cormorant Infant', 'Didot', Georgia, 'Times New Roman', serif;
+    --font-bodoni-cyrillic: 'Cormorant Infant', 'Didot', Georgia, 'Times New Roman', serif;
+    --font-secondary: 'Cormorant Infant', 'Didot', Georgia, serif;
+    --font-serif-warm: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-ui: 'Jost', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    --font-body: 'Fraunces', Georgia, 'Times New Roman', serif;
+    
+    /* Type scale (modular, 1.25 ratio) */
+    --text-xs: 0.75rem;      /* 12px */
+    --text-sm: 0.875rem;     /* 14px */
+    --text-base: 1rem;       /* 16px */
+    --text-lg: 1.125rem;     /* 18px */
+    --text-xl: 1.25rem;      /* 20px */
+    --text-2xl: 1.5rem;      /* 24px */
+    --text-3xl: 2rem;        /* 32px */
+    --text-4xl: 2.5rem;      /* 40px */
+    --text-5xl: 3.5rem;      /* 56px */
+    --text-6xl: 5rem;        /* 80px */
+    
+    /* ─────────────────────────────────────────────────────────────────────
+       SPACING SCALE
+       ───────────────────────────────────────────────────────────────────── */
+    
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-24: 6rem;
+    --space-32: 8rem;
+    
+    /* Section rhythm */
+    --section-gap: clamp(4rem, 10vw, 8rem);
+    --block-gap: clamp(2rem, 5vw, 4rem);
+    
+    /* ─────────────────────────────────────────────────────────────────────
+       TRANSITIONS
+       ───────────────────────────────────────────────────────────────────── */
+    
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-fast: 150ms;
+    --duration-base: 300ms;
+    --duration-slow: 500ms;
+  }
+  
+  /* ─────────────────────────────────────────────────────────────────────────
+     DARK SECTIONS (Navy surfaces)
+     ───────────────────────────────────────────────────────────────────────── */
+  
+  .dark-section {
+    --background: var(--navy);
+    --foreground: var(--off-white);
+    --surface: var(--navy-muted);
+    --card: var(--navy-muted);
+    --card-foreground: var(--off-white);
+    --muted-foreground: 32 15% 65%;
+    --border: 214 18% 20%;
+    --border-subtle: 214 15% 16%;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 400;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+  
+  /* ─────────────────────────────────────────────────────────────────────────
+     TYPOGRAPHY STYLES
+     ───────────────────────────────────────────────────────────────────────── */
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 400;
+    line-height: 1.2;
+    color: hsl(var(--foreground));
+  }
+
+  /* H1: Secondary Cormorant Infant (brand header font) */
+  h1 {
+    font-family: var(--font-secondary);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  /* H2: Secondary Cormorant Infant, large editorial scale */
+  h2 {
+    font-family: var(--font-secondary);
+    font-size: clamp(var(--text-3xl), 4.5vw, var(--text-4xl));
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+  }
+
+  /* Smaller headings use Cormorant Infant for readability */
+  h3, h4, h5, h6 {
+    font-family: var(--font-secondary);
+    letter-spacing: -0.005em;
+    line-height: 1.25;
+  }
+  
+  /* Display: Hero wordmarks, major section titles */
+  .display-hero {
+    font-family: var(--font-secondary);
+    font-size: clamp(var(--text-5xl), 12vw, var(--text-6xl));
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  
+  /* Display: Section headings */
+  .display-section {
+    font-family: var(--font-secondary);
+    font-size: clamp(var(--text-3xl), 5vw, var(--text-4xl));
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+  }
+  
+  /* Display: Subsection headings */
+  .display-sub {
+    font-family: var(--font-secondary);
+    font-size: clamp(var(--text-xl), 3vw, var(--text-2xl));
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  
+  /* Display: Card/item titles */
+  .display-item {
+    font-family: var(--font-secondary);
+    font-size: var(--text-lg);
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  
+  /* Body styles */
+  .body-lead {
+    font-size: var(--text-lg);
+    line-height: 1.7;
+    color: hsl(var(--muted-foreground));
+  }
+  
+  .body-base {
+    font-size: var(--text-base);
+    line-height: 1.65;
+  }
+  
+  .body-small {
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: hsl(var(--muted-foreground));
+  }
+  
+  /* Labels & Captions */
+  .label {
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: hsl(var(--highlight));
+  }
+  
+  .caption {
+    font-size: var(--text-sm);
+    color: hsl(var(--muted-foreground));
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COMPONENT STYLES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+  
+  /* ─────────────────────────────────────────────────────────────────────────
+     LAYOUT
+     ───────────────────────────────────────────────────────────────────────── */
+  
+  .container-wide {
+    @apply w-full max-w-7xl mx-auto;
+    padding-inline: clamp(1.5rem, 5vw, 4rem);
+  }
+  
+  .container-narrow {
+    @apply w-full max-w-4xl mx-auto;
+    padding-inline: clamp(1.5rem, 5vw, 4rem);
+  }
+  
+  .section-padding {
+    padding-block: var(--section-gap);
+  }
+  
+  /* ─────────────────────────────────────────────────────────────────────────
+     BUTTONS
+     
+     Primary: off-white text on navy (main CTA)
+     Secondary: outlined, navy stroke on light / off-white stroke on dark
+     Accent: bronze underline detail only (text links)
+     ───────────────────────────────────────────────────────────────────────── */
+  
+  /* Primary Button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center;
+    padding: var(--space-4) var(--space-8);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background-color: hsl(var(--navy));
+    color: hsl(var(--off-white));
+    border: 1px solid hsl(var(--navy));
+    transition: all var(--duration-base) var(--ease-out);
+  }
+  
+  .btn-primary:hover {
+    background-color: hsl(var(--navy-muted));
+    border-color: hsl(var(--navy-muted));
+  }
+  
+  .btn-primary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--bronze));
+  }
+  
+  /* Primary inverted (for dark sections) */
+  .dark-section .btn-primary {
+    background-color: hsl(var(--off-white));
+    color: hsl(var(--navy));
+    border-color: hsl(var(--off-white));
+  }
+  
+  .dark-section .btn-primary:hover {
+    background-color: hsl(var(--sand));
+    border-color: hsl(var(--sand));
+  }
+  
+  /* Secondary Button (outlined) */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center;
+    padding: var(--space-4) var(--space-8);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background-color: transparent;
+    color: hsl(var(--navy));
+    border: 1px solid hsl(var(--navy) / 0.3);
+    transition: all var(--duration-base) var(--ease-out);
+  }
+  
+  .btn-secondary:hover {
+    border-color: hsl(var(--navy));
+    background-color: hsl(var(--navy) / 0.05);
+  }
+  
+  .btn-secondary:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--bronze));
+  }
+  
+  .dark-section .btn-secondary {
+    color: hsl(var(--off-white));
+    border-color: hsl(var(--off-white) / 0.3);
+  }
+  
+  .dark-section .btn-secondary:hover {
+    border-color: hsl(var(--off-white));
+    background-color: hsl(var(--off-white) / 0.05);
+  }
+  
+  /* Text Link with bronze underline accent */
+  .link-accent {
+    @apply relative inline-block;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: hsl(var(--foreground));
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  
+  .link-accent::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: hsl(var(--bronze));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  
+  .link-accent:hover::after,
+  .link-accent:focus::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  
+  /* ─────────────────────────────────────────────────────────────────────────
+     CARDS
+     ───────────────────────────────────────────────────────────────────────── */
+  
+  .card-base {
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border-subtle));
+    transition: border-color var(--duration-base) var(--ease-out);
+  }
+  
+  .card-base:hover {
+    border-color: hsl(var(--border));
+  }
+  
+  /* Card with bronze corner accent on hover */
+  .card-accent {
+    @apply relative overflow-hidden;
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border-subtle));
+    transition: all var(--duration-base) var(--ease-out);
+  }
+  
+  .card-accent::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: hsl(var(--bronze));
+    transition: width var(--duration-base) var(--ease-out);
+  }
+  
+  .card-accent:hover::before,
+  .card-accent:focus-within::before {
+    width: 3rem;
+  }
+  
+  .card-accent:hover {
+    border-color: hsl(var(--border));
+  }
+  
+  /* ─────────────────────────────────────────────────────────────────────────
+     MENU BLOCKS
+     ───────────────────────────────────────────────────────────────────────── */
+  
+  .menu-item {
+    @apply flex justify-between items-start gap-4;
+    padding-block: var(--space-4);
+    border-bottom: 1px solid hsl(var(--border-subtle));
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+  
+  .menu-item:hover {
+    border-color: hsl(var(--bronze) / 0.4);
+  }
+  
+  .menu-item-name {
+    font-family: var(--font-secondary);
+    font-size: var(--text-lg);
+    color: hsl(var(--foreground));
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+  
+  .menu-item:hover .menu-item-name {
+    color: hsl(var(--highlight));
+  }
+  
+  .menu-item-desc {
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+    color: hsl(var(--muted-foreground));
+  }
+  
+  .menu-item-price {
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: hsl(var(--foreground));
+    white-space: nowrap;
+  }
+  
+  /* ─────────────────────────────────────────────────────────────────────────
+     SECTION DIVIDERS
+     ───────────────────────────────────────────────────────────────────────── */
+  
+  .divider {
+    width: 100%;
+    height: 1px;
+    background-color: hsl(var(--border));
+  }
+  
+  .divider-subtle {
+    width: 100%;
+    height: 1px;
+    background-color: hsl(var(--border-subtle));
+  }
+  
+  /* Bronze accent divider (short rule) */
+  .divider-accent {
+    width: 4rem;
+    height: 2px;
+    background-color: hsl(var(--bronze));
+  }
+  
+  /* ─────────────────────────────────────────────────────────────────────────
+     IMAGE FRAMES
+     ───────────────────────────────────────────────────────────────────────── */
+  
+  .img-frame {
+    @apply relative overflow-hidden;
+    background-color: hsl(var(--surface));
+  }
+  
+  .img-frame img {
+    @apply w-full h-full object-cover;
+    transition: transform var(--duration-slow) var(--ease-out);
+  }
+  
+  .img-frame:hover img {
+    transform: scale(1.03);
+  }
+  
+  /* Warm image treatment */
+  .img-warm {
+    filter: sepia(5%) saturate(95%) brightness(98%);
+  }
+  
+  /* Image with bronze corner frame on hover */
+  .img-frame-accent {
+    @apply relative overflow-hidden;
+  }
+  
+  .img-frame-accent::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: hsl(var(--bronze));
+    transition: width var(--duration-slow) var(--ease-out);
+  }
+  
+  .img-frame-accent:hover::after {
+    width: 30%;
+  }
+  
+  /* ─────────────────────────────────────────────────────────────────────────
+     FORM INPUTS
+     ───────────────────────────────────────────────────────────────────────── */
+  
+  .input-base {
+    @apply w-full;
+    padding: var(--space-4) var(--space-4);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    background-color: transparent;
+    color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--border));
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+  
+  .input-base::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+  
+  .input-base:hover {
+    border-color: hsl(var(--muted-foreground));
+  }
+  
+  .input-base:focus {
+    outline: none;
+    border-color: hsl(var(--bronze));
+  }
+  
+  .dark-section .input-base {
+    border-color: hsl(var(--off-white) / 0.2);
+    color: hsl(var(--off-white));
+  }
+  
+  .dark-section .input-base::placeholder {
+    color: hsl(var(--off-white) / 0.5);
+  }
+  
+  .dark-section .input-base:hover {
+    border-color: hsl(var(--off-white) / 0.4);
+  }
+  
+  .dark-section .input-base:focus {
+    border-color: hsl(var(--bronze));
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer utilities {
+  /* Bronze text (use sparingly!) */
+  .text-highlight {
+    color: hsl(var(--bronze));
+  }
+  
+  /* Backgrounds */
+  .bg-navy {
+    background-color: hsl(var(--navy));
+  }
+  
+  .bg-navy-deep {
+    background-color: hsl(var(--navy-deep));
+  }
+  
+  .bg-sand {
+    background-color: hsl(var(--sand));
+  }
+  
+  .bg-cream {
+    background-color: hsl(var(--cream));
+  }
+  
+  .bg-forest {
+    background-color: hsl(var(--forest));
+  }
+  
+  /* Scrollbars — brand-styled, minimal */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scrollbar-brand {
+    scrollbar-width: thin;
+    scrollbar-color: #9B7A40 #1A2433;
+  }
+  .scrollbar-brand::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-brand::-webkit-scrollbar-track {
+    background: #1A2433;
+  }
+  .scrollbar-brand::-webkit-scrollbar-thumb {
+    background: #9B7A40;
+    border-radius: 3px;
+  }
+  .scrollbar-brand::-webkit-scrollbar-corner {
+    background: #1A2433;
+  }
+  
+  /* Animations */
+  .animate-fade-up {
+    animation: fadeUp 0.8s var(--ease-out) forwards;
+    opacity: 0;
+  }
+  
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-400 { animation-delay: 400ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+
+  .animate-ken-burns {
+    animation: kenBurns 26s ease-out forwards;
+  }
+
+  @keyframes kenBurns {
+    from { transform: scale(1.12) translate3d(0, 1.2%, 0); }
+    to { transform: scale(1) translate3d(0, 0, 0); }
+  }
+}
+
+/* ─── Wine pairing glass animation ─────────────────────────────────────────── */
+@keyframes wineSwirl {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes wineFill {
+  0% { transform: scaleY(0.55); opacity: 0.65; }
+  50% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0.55); opacity: 0.65; }
+}
+.animate-wine-swirl { animation: wineSwirl 3.6s ease-in-out infinite; transform-origin: 50% 90%; }
+.animate-wine-fill { animation: wineFill 3.6s ease-in-out infinite; transform-origin: 50% 100%; }

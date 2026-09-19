@@ -1,0 +1,13 @@
+/menu    /404.html    404
+/menu/*    /404.html    404
+/about    /404.html    404
+/about/*    /404.html    404
+/events    /404.html    404
+/events/*    /404.html    404
+/spaces    /404.html    404
+/spaces/*    /404.html    404
+/team    /404.html    404
+/team/*    /404.html    404
+/style-guide    /404.html    404
+/style-guide/*    /404.html    404
+/*    /index.html   200

@@ -1,14 +1,6 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Public restaurant pages and assets may be crawled by search and AI agents.
 User-agent: *
 Allow: /
+
+# Unavailable pages return 404. Allow crawlers to see their removal.
+Sitemap: https://solgroup.co.th/sitemap.xml
