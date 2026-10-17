@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X, ArrowRight, ChevronLeft, ChevronRight, Plus, Minus, Instagram, Facebook } from "lucide-react";
 import { trackReservationStart } from "@/lib/analytics";
+import { submitNewsletter } from "@/lib/newsletter";
 import SEO from "@/components/SEO";
 import { seoConfig } from "@/lib/seoData";
 import WeeklyCarousel from "@/components/WeeklyCarousel";
@@ -1057,6 +1058,8 @@ function GrandOpeningCalendar() {
 function ReservationsEmbed() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   return (
     <section id="reservations" className="relative overflow-hidden bg-[#111110] py-20 sm:py-28 lg:py-36 px-5 lg:px-10">
@@ -1118,26 +1121,31 @@ function ReservationsEmbed() {
               netlify-honeypot="bot-field"
               onSubmit={async (e) => {
                 e.preventDefault();
-                if (!email.trim()) return;
-                const body = new URLSearchParams();
-                body.append("form-name", "notify");
-                body.append("email", email.trim());
-                body.append("bot-field", "");
+                if (sending) return;
+                const form = e.currentTarget;
+                setSending(true);
+                setSubmitError("");
                 try {
-                  await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
+                  await submitNewsletter(form);
                   setSent(true);
                 } catch {
-                  setSent(true);
+                  setSubmitError("We could not save your sign-up. Please try again.");
+                } finally {
+                  setSending(false);
                 }
               }}
-              className="mx-auto flex max-w-xl"
+              className="mx-auto flex flex-wrap max-w-xl"
             >
               <input type="hidden" name="form-name" value="notify" />
-              <input type="hidden" name="bot-field" />
+              <input type="hidden" name="consent-version" value="sol9-newsletter-v1" />
+              <p className="hidden" aria-hidden="true">
+                <label>Leave this blank: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
+              </p>
               <input
                 type="email"
                 name="email"
                 required
+                maxLength={254}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@email.com"
@@ -1147,11 +1155,17 @@ function ReservationsEmbed() {
               />
               <button
                 type="submit"
+                disabled={sending}
                 style={{ fontFamily: "'Jost', sans-serif" }}
                 className="px-6 sm:px-8 border border-l-0 border-[#EDE8DC]/12 bg-[#EDE8DC]/[0.03] text-[#B08A4A] text-[10px] sm:text-[11px] tracking-[0.24em] uppercase hover:bg-[#9B7A40]/15 transition-colors"
               >
-                Notify Me
+                {sending ? "Saving…" : "Notify Me"}
               </button>
+              <label className="mt-4 flex w-full items-start gap-2 text-left text-xs text-[#B9B3A6]">
+                <input type="checkbox" name="consent" value="yes" required className="mt-0.5" />
+                Email me SOL9 news and offers. I can unsubscribe at any time.
+              </label>
+              {submitError && <p role="alert" className="mt-3 w-full text-left text-sm text-[#EDE8DC]">{submitError}</p>}
             </form>
           )}
         </div>

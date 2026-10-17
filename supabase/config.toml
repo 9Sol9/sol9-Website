@@ -1,4 +1,0 @@
-project_id = "bezjgnaqrvxmdtnmqlek"
-
-[functions.newsletter-subscribe]
-verify_jwt = false
