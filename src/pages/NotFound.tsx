@@ -48,7 +48,7 @@ const NotFound = () => {
               <a href="/">
                 <Button variant="primary">Back to Home</Button>
               </a>
-              <a href="/dinner">
+              <a href="/dinner/">
                 <Button variant="secondary">View Menu</Button>
               </a>
             </div>
@@ -61,11 +61,11 @@ const NotFound = () => {
                   Home
                 </a>
                 <span className="text-muted-foreground/30">·</span>
-                <a href="/drinks" className="text-sm text-foreground hover:text-highlight transition-colors">
+                <a href="/drinks/" className="text-sm text-foreground hover:text-highlight transition-colors">
                   Drinks
                 </a>
                 <span className="text-muted-foreground/30">·</span>
-                <a href="/contact" className="text-sm text-foreground hover:text-highlight transition-colors">
+                <a href="/contact/" className="text-sm text-foreground hover:text-highlight transition-colors">
                   Contact
                 </a>
               </div>

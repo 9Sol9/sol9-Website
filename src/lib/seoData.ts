@@ -9,14 +9,14 @@ export const restaurantSchema = {
   '@id': 'https://solgroup.co.th/#restaurant',
   name: 'SOL9',
   description: 'SOL9 is a modern Social House in Thonglor, Bangkok — Mediterranean and Southern European soulfood, cocktails, coffee, and live music. Open weekdays 16:30–Midnight, weekends 13:30–Midnight. Where Thonglor Gathers.',
-  url: 'https://solgroup.co.th',
+  url: 'https://solgroup.co.th/',
   telephone: '+66624616547',
   email: 'marketing@solgroup.co.th',
   image: 'https://solgroup.co.th/og-image.png',
   logo: 'https://solgroup.co.th/images/sol9-white.png',
   servesCuisine: ['Mediterranean', 'Southern European', 'Italian'],
   acceptsReservations: 'Yes',
-  menu: 'https://solgroup.co.th/dinner',
+  menu: 'https://solgroup.co.th/dinner/',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Somerset Thonglor, Sukhumvit Soi 55',
@@ -53,7 +53,7 @@ export const restaurantSchema = {
   hasMenu: {
     '@type': 'Menu',
     name: 'SOL9 Menu',
-    url: 'https://solgroup.co.th/dinner',
+    url: 'https://solgroup.co.th/dinner/',
     hasMenuSection: [
       {
         '@type': 'MenuSection',
@@ -142,12 +142,12 @@ export const seoConfig = {
   dinner: {
     title: 'Dinner Menu | Mediterranean Dining at SOL9 Thonglor',
     description: 'Explore dinner at SOL9 in Thonglor, Bangkok. Discover Mediterranean and Southern European dishes made to share, and view the full dinner menu.',
-    canonical: 'https://solgroup.co.th/dinner',
+    canonical: 'https://solgroup.co.th/dinner/',
   },
   drinks: {
     title: 'Drinks Menu | Cocktails & Wine at SOL9 Thonglor',
     description: 'Discover cocktails, aperitivo classics, curated wines and cold beers at The Open Bar at SOL9 in Thonglor, Bangkok. View the full drinks menu.',
-    canonical: 'https://solgroup.co.th/drinks',
+    canonical: 'https://solgroup.co.th/drinks/',
   },
   spaces: {
     title: 'Our Spaces | Dining, Bar & Garden at SOL9 Thonglor',
@@ -187,6 +187,6 @@ export const seoConfig = {
     title: 'Find Us: Location, Hours & Contact | SOL9 Thonglor',
     description: 'Find SOL9 at Somerset Thong Lor, Sukhumvit Soi 55, Bangkok. View directions, opening hours and contact details, or call 062 461 6547.',
     keywords: 'SOL9 location, Somerset Thonglor, Sukhumvit 55, contact SOL9, ร้านทองหล่อ',
-    canonical: 'https://solgroup.co.th/contact',
+    canonical: 'https://solgroup.co.th/contact/',
   },
 };
