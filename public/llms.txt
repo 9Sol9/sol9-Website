@@ -13,9 +13,9 @@
 ## Official pages
 
 - [Home](https://solgroup.co.th/): Restaurant, bar and social house overview.
-- [Dinner](https://solgroup.co.th/dinner): Mediterranean and Southern European dining and the dinner menu.
-- [Drinks](https://solgroup.co.th/drinks): Cocktails, wine, beer and The Open Bar.
-- [Find Us](https://solgroup.co.th/contact): Directions, opening hours and contact details.
+- [Dinner](https://solgroup.co.th/dinner/): Mediterranean and Southern European dining and the dinner menu.
+- [Drinks](https://solgroup.co.th/drinks/): Cocktails, wine, beer and The Open Bar.
+- [Find Us](https://solgroup.co.th/contact/): Directions, opening hours and contact details.
 
 ## Menus
 

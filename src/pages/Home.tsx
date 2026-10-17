@@ -48,9 +48,9 @@ const SECTIONS = [
 
 // Header/footer navigation — points to dedicated pages
 export const NAV_LINKS = [
-  { label: "Dinner",    href: "/dinner" },
-  { label: "Drinks",    href: "/drinks" },
-  { label: "Find Us",   href: "/contact" },
+  { label: "Dinner",    href: "/dinner/" },
+  { label: "Drinks",    href: "/drinks/" },
+  { label: "Find Us",   href: "/contact/" },
 ];
 
 // ─── Reusable section eyebrow with sibling quick-nav (mobile-friendly) ───────
@@ -58,9 +58,9 @@ function SectionNav({ active, tone = "light" }: { active: string; tone?: "light"
   const isDark = tone === "dark";
   const items = [
     { id: "spaces",    label: "Our Spaces", href: "/#venues" },
-    { id: "menu",      label: "The Menu",   href: "/dinner" },
-    { id: "team",      label: "The Team",   href: "/contact" },
-    { id: "events",    label: "Events",     href: "/contact" },
+    { id: "menu",      label: "The Menu",   href: "/dinner/" },
+    { id: "team",      label: "The Team",   href: "/contact/" },
+    { id: "events",    label: "Events",     href: "/contact/" },
   ];
   return (
     <div

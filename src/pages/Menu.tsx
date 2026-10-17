@@ -208,7 +208,7 @@ const Menu = () => (
           For larger gatherings, private dining, or to reserve ahead, get in touch with the house
         </p>
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-          <a href="/contact" style={JOST}
+          <a href="/contact/" style={JOST}
             className="bg-[#9B7A40] text-[#EDE8DC] text-[9px] tracking-[0.32em] uppercase px-9 py-4 hover:bg-[#B08A4A] transition-colors duration-200 inline-flex items-center justify-center gap-3">
             Book a Table <ArrowRight size={11} />
           </a>

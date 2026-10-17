@@ -5,14 +5,14 @@ import { JSDOM } from 'jsdom';
 const origin = 'https://solgroup.co.th';
 const sitemap = new JSDOM(await readFile('dist/sitemap.xml', 'utf8'), { contentType: 'text/xml' });
 const urls = [...sitemap.window.document.querySelectorAll('loc')].map(node => node.textContent);
-for (const route of ['/dinner', '/drinks', '/contact']) assert(urls.includes(origin + route), `${route} missing from sitemap`);
-assert.deepEqual([...urls].sort(), ['/', '/dinner', '/drinks', '/contact'].map(route => origin + route).sort());
+for (const route of ['/dinner/', '/drinks/', '/contact/']) assert(urls.includes(origin + route), `${route} missing from sitemap`);
+assert.deepEqual([...urls].sort(), ['/', '/dinner/', '/drinks/', '/contact/'].map(route => origin + route).sort());
 const disabled = ['/menu', '/about', '/events', '/spaces', '/team', '/style-guide'];
 const titles = new Set();
 const descriptions = new Set();
 for (const url of urls) {
   const pathname = new URL(url).pathname;
-  const html = await readFile(`dist${pathname === '/' ? '' : pathname}/index.html`, 'utf8');
+  const html = await readFile(`dist${pathname === '/' ? '' : pathname.replace(/\/$/, '')}/index.html`, 'utf8');
   const dom = new JSDOM(html);
   const doc = dom.window.document;
   assert(doc.querySelector('#root').textContent.trim().length > 200, `${url}: missing rendered content`);
@@ -34,12 +34,13 @@ for (const url of urls) {
   assert.equal(restaurants.length, 1);
   assert.equal(restaurants[0].openingHoursSpecification[0].opens, '16:30');
   assert.equal(restaurants[0].openingHoursSpecification[1].opens, '13:30');
-  for (const route of ['/dinner', '/drinks', '/contact']) {
+  for (const route of ['/dinner/', '/drinks/', '/contact/']) {
     assert(doc.querySelector(`a[href="${route}"]`), `${url}: missing crawlable link to ${route}`);
   }
   assert.equal(doc.querySelectorAll('link[hreflang]').length, 0, 'Do not advertise nonexistent translations');
   for (const link of doc.querySelectorAll('a[href]')) {
     const target = new URL(link.getAttribute('href'), url);
+    assert(!(target.origin === origin && ['/dinner', '/drinks', '/contact'].includes(target.pathname)), `Link requires slash redirect: ${target.href}`);
     assert(!(target.origin === origin && disabled.includes(target.pathname.replace(/\/$/, ''))), `Link to disabled page: ${target.href}`);
   }
   dom.window.close();
@@ -52,7 +53,7 @@ const robots = await readFile('dist/robots.txt', 'utf8');
 assert(!/^Disallow:\s*\/(?:$|dinner|drinks|contact|menu|about|events|spaces|team)/m.test(robots), 'Public content is blocked');
 assert(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
 const llms = await readFile('dist/llms.txt', 'utf8');
-for (const route of ['/dinner', '/drinks', '/contact']) assert(llms.includes(origin + route));
+for (const route of ['/dinner/', '/drinks/', '/contact/']) assert(llms.includes(origin + route));
 console.log(`SEO checks passed for ${urls.length} public pages, discovery files and disabled pages.`);
 
 const redirects = await readFile('dist/_redirects', 'utf8');

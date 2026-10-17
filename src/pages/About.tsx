@@ -229,7 +229,7 @@ const About = () => (
           Somerset Thong Lor. Open weekdays 16:30 – Midnight, weekends 13:30 – Midnight.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
-          <a href="/contact" style={{ fontFamily: "'Jost', sans-serif" }} className="bg-[#9B7A40] text-[#EDE8DC] text-[9px] tracking-[0.32em] uppercase px-8 py-4 hover:bg-[#B08A4A] transition-colors duration-200 inline-flex items-center justify-center gap-3">
+          <a href="/contact/" style={{ fontFamily: "'Jost', sans-serif" }} className="bg-[#9B7A40] text-[#EDE8DC] text-[9px] tracking-[0.32em] uppercase px-8 py-4 hover:bg-[#B08A4A] transition-colors duration-200 inline-flex items-center justify-center gap-3">
             Find Us <ArrowRight size={11} />
           </a>
           <a href="/" style={{ fontFamily: "'Jost', sans-serif" }} className="border border-[#1A2433]/30 text-[#1A2433] text-[9px] tracking-[0.32em] uppercase px-8 py-4 hover:border-[#1A2433] transition-colors duration-200 text-center">

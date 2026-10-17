@@ -39,7 +39,7 @@ try {
   // Generate from the same page definitions to keep discovery in sync.
   const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    publicRoutes.map(route => `  <url><loc>https://solgroup.co.th${route}</loc></url>`).join('\n') +
+    publicRoutes.map(route => `  <url><loc>https://solgroup.co.th${route.replace(/\/$/, '')}/</loc></url>`).join('\n') +
     '\n</urlset>\n';
   await writeFile('dist/sitemap.xml', sitemap);
   console.log(`Prerendered ${publicRoutes.length} public pages and a noindex 404 page.`);

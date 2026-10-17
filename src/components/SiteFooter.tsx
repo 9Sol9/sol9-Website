@@ -21,9 +21,9 @@ const socialLinks = [
 
 const footerLinks = [
   { label: "Home", href: "/" },
-  { label: "Dinner", href: "/dinner" },
-  { label: "Drinks", href: "/drinks" },
-  { label: "Find Us", href: "/contact" },
+  { label: "Dinner", href: "/dinner/" },
+  { label: "Drinks", href: "/drinks/" },
+  { label: "Find Us", href: "/contact/" },
 ];
 
 const SiteFooter = () => {
