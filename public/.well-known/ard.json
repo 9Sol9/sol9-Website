@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:solgroup.co.th:website:sol9",
+      "displayName": "SOL9 Thonglor Social House",
+      "type": "text/html",
+      "url": "https://solgroup.co.th/",
+      "description": "Official website for SOL9, a Mediterranean restaurant, cocktail bar and social house in Thonglor, Bangkok.",
+      "representativeQueries": [
+        "find a Mediterranean restaurant in Thonglor Bangkok",
+        "view the SOL9 dinner and drinks menus",
+        "get the address and contact details for SOL9 Bangkok"
+      ],
+      "capabilities": [
+        "RestaurantInformation",
+        "MenuDiscovery",
+        "LocationAndContact"
+      ],
+      "tags": [
+        "restaurant",
+        "Mediterranean dining",
+        "cocktail bar",
+        "Thonglor",
+        "Bangkok"
+      ]
+    }
+  ]
+}
