@@ -69,7 +69,7 @@ const Drinks = () => (
             style={JOST}
             className="inline-flex items-center justify-center gap-3 bg-[#9B7A40] text-[#EDE8DC] text-[10px] tracking-[0.32em] uppercase px-10 py-5 hover:bg-[#B08A4A] transition-colors duration-200"
           >
-            View Full Drinks Menu <ArrowRight size={12} />
+            View Drinks Menu <ArrowRight size={12} />
           </a>
           <a
             href={wineMenuUrl}
@@ -78,7 +78,7 @@ const Drinks = () => (
             style={JOST}
             className="inline-flex items-center justify-center gap-3 border border-[#9B7A40] text-[#9B7A40] text-[10px] tracking-[0.32em] uppercase px-10 py-5 hover:bg-[#9B7A40]/10 transition-colors duration-200"
           >
-            View Our Wine Menu <ArrowRight size={12} />
+            View Wine Menu <ArrowRight size={12} />
           </a>
         </div>
       </div>
@@ -111,7 +111,7 @@ const Drinks = () => (
           style={JOST}
           className="inline-flex items-center gap-3 text-[#9B7A40] text-[9px] tracking-[0.32em] uppercase border-b border-[#9B7A40]/35 pb-1 hover:border-[#9B7A40] transition-colors duration-200"
         >
-          View Full Drinks Menu <ArrowRight size={11} />
+          View Drinks Menu <ArrowRight size={11} />
         </a>
       </div>
     </section>
