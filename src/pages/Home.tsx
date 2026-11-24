@@ -933,9 +933,9 @@ const OPENING_EVENTS: {
   {
     date: "LIVE MUSIC",
     day: "Every Saturday",
-    time: "5:30PM – 8:30PM",
+    time: "6 PM - 9 PM",
     title: "NALA RED9 BAND",
-    desc: "Live music every Saturday night at SOL9. NALA RED9 BAND brings soulful sounds to the house from 5:30PM to 8:30PM.",
+    desc: "Live music every Saturday night at SOL9. NALA RED9 BAND brings soulful sounds to the house from 6 PM to 9 PM.",
     img: liveMusicBand.url,
     link: "#reservations",
   },

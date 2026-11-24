@@ -44,7 +44,7 @@ const Contact = () => {
              Find the house.
           </h1>
           <p style={BODY} className="text-[#C8B99A] text-base lg:text-lg leading-[1.85] max-w-2xl">
-             Locate infront of Somerset Thong Lor Hotel
+             Located infront of Somerset Thong Lor Hotel
           </p>
         </div>
       </section>

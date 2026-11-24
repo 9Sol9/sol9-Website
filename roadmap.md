@@ -5,3 +5,5 @@
 - [x] Align generated sitemap, canonicals, internal links and structured data with trailing-slash public URLs.
 - [x] Check Netlify redirect conflicts and live sitemap delivery; report Search Console diagnostic limits.
 - [x] Run URL regression tests and verify public navigation.
+- [x] Change the homepage NALA RED9 Band time to 6 PM - 9 PM.
+- [x] Change “Locate” to “Located” on the contact page.
