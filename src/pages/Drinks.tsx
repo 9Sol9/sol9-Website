@@ -9,6 +9,7 @@ import drinkMenu from "@/assets/SOL9_DRINK_MENU.pdf.asset.json";
 const DIDOT = { fontFamily: "'Cormorant Infant', serif" } as const;
 const JOST = { fontFamily: "'Jost', sans-serif" } as const;
 const BODY = { fontFamily: "'Fraunces', serif", fontWeight: 300 } as const;
+const drinkMenuUrl = import.meta.env.DEV ? "/menus/SOL9_DRINK_MENU.pdf" : drinkMenu.url;
 
 
 const Drinks = () => (
@@ -60,7 +61,7 @@ const Drinks = () => (
 
         <div className="mt-10 sm:mt-14">
           <a
-            href={drinkMenu.url}
+            href={drinkMenuUrl}
             target="_blank"
             rel="noopener noreferrer"
             style={JOST}
@@ -93,7 +94,7 @@ const Drinks = () => (
           and make every hour feel like golden hour.
         </p>
         <a
-          href={drinkMenu.url}
+          href={drinkMenuUrl}
           target="_blank"
           rel="noopener noreferrer"
           style={JOST}
