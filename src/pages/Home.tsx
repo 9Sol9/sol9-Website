@@ -17,7 +17,6 @@ import hamachiCeviche from "@/assets/Hamachi_Ceviche.jpg.asset.json";
 import beefCheek from "@/assets/Beef_Cheek_with_Creamy_Polenta.jpg.asset.json";
 import sol9Flatbread from "@/assets/SOL9_Flatbread.jpg.asset.json";
 import nonnaPolpette from "@/assets/Nonna_Ciurlis_Polpette.jpg.asset.json";
-import dinnerMenu from "@/assets/SOL9_DINNER_MENU.pdf.asset.json";
 
 // ─── Images ───────────────────────────────────────────────────────────────────
 export const IMG = {
@@ -734,7 +733,7 @@ export function TheMenu({ showIntro = true }: { showIntro?: boolean }) {
         </div>
 
         <div className="mt-7 sm:mt-9 text-center">
-          <a href={import.meta.env.DEV ? "/menus/SOL9_DINNER_MENU.pdf" : dinnerMenu.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Jost', sans-serif" }}
+          <a href="/menus/SOL9_DINNER_MENU.pdf" target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Jost', sans-serif" }}
             className="inline-flex items-center gap-3 text-[#9B7A40] text-[9px] tracking-[0.32em] uppercase border-b border-[#9B7A40]/35 pb-1 hover:border-[#9B7A40] transition-colors duration-200">
             View Full Menu <ArrowRight size={11} />
           </a>

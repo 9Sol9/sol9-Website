@@ -4,14 +4,12 @@ import SiteFooter from "@/components/SiteFooter";
 import { seoConfig } from "@/lib/seoData";
 import { Nav } from "./Home";
 import openBarImg from "@/assets/The_Open_Bar-2.jpg.asset.json";
-import drinkMenu from "@/assets/SOL9_DRINK_MENU.pdf.asset.json";
-import wineMenu from "@/assets/SOL9_WINE_MENU.pdf.asset.json";
 
 const DIDOT = { fontFamily: "'Cormorant Infant', serif" } as const;
 const JOST = { fontFamily: "'Jost', sans-serif" } as const;
 const BODY = { fontFamily: "'Fraunces', serif", fontWeight: 300 } as const;
-const drinkMenuUrl = import.meta.env.DEV ? "/menus/SOL9_DRINK_MENU.pdf" : drinkMenu.url;
-const wineMenuUrl = import.meta.env.DEV ? "/menus/SOL9_WINE_MENU.pdf" : wineMenu.url;
+const drinkMenuUrl = "/menus/SOL9_DRINK_MENU.pdf";
+const wineMenuUrl = "/menus/SOL9_WINE_MENU.pdf";
 
 
 const Drinks = () => (
