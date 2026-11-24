@@ -734,7 +734,7 @@ export function TheMenu({ showIntro = true }: { showIntro?: boolean }) {
         </div>
 
         <div className="mt-7 sm:mt-9 text-center">
-          <a href={dinnerMenu.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Jost', sans-serif" }}
+          <a href={import.meta.env.DEV ? "/menus/SOL9_DINNER_MENU.pdf" : dinnerMenu.url} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Jost', sans-serif" }}
             className="inline-flex items-center gap-3 text-[#9B7A40] text-[9px] tracking-[0.32em] uppercase border-b border-[#9B7A40]/35 pb-1 hover:border-[#9B7A40] transition-colors duration-200">
             View Full Menu <ArrowRight size={11} />
           </a>

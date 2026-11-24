@@ -7,3 +7,4 @@
 - [x] Run URL regression tests and verify public navigation.
 - [x] Change the homepage NALA RED9 Band time to 6 PM - 9 PM.
 - [x] Change “Locate” to “Located” on the contact page.
+- [x] Replace the Dinner page “View Full Menu” file with the uploaded updated menu PDF.
