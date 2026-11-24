@@ -5,6 +5,7 @@ import { seoConfig } from "@/lib/seoData";
 import { Nav } from "./Home";
 import openBarImg from "@/assets/The_Open_Bar-2.jpg.asset.json";
 import drinkMenu from "@/assets/SOL9_DRINK_MENU.pdf.asset.json";
+import wineMenu from "@/assets/SOL9_WINE_MENU.pdf.asset.json";
 
 const DIDOT = { fontFamily: "'Cormorant Infant', serif" } as const;
 const JOST = { fontFamily: "'Jost', sans-serif" } as const;
@@ -59,7 +60,7 @@ const Drinks = () => (
           all poured from afternoon until late.
         </p>
 
-        <div className="mt-10 sm:mt-14">
+        <div className="mt-10 sm:mt-14 flex flex-wrap items-center gap-3 sm:gap-4">
           <a
             href={drinkMenuUrl}
             target="_blank"
@@ -68,6 +69,15 @@ const Drinks = () => (
             className="inline-flex items-center justify-center gap-3 bg-[#9B7A40] text-[#EDE8DC] text-[10px] tracking-[0.32em] uppercase px-10 py-5 hover:bg-[#B08A4A] transition-colors duration-200"
           >
             View Full Drinks Menu <ArrowRight size={12} />
+          </a>
+          <a
+            href={wineMenu.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={JOST}
+            className="inline-flex items-center justify-center gap-3 border border-[#9B7A40] text-[#9B7A40] text-[10px] tracking-[0.32em] uppercase px-10 py-5 hover:bg-[#9B7A40]/10 transition-colors duration-200"
+          >
+            View Our Wine Menu <ArrowRight size={12} />
           </a>
         </div>
       </div>

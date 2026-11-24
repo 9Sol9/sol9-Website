@@ -9,3 +9,4 @@
 - [x] Change “Locate” to “Located” on the contact page.
 - [x] Replace the Dinner page “View Full Menu” file with the uploaded updated menu PDF.
 - [x] Replace both Drinks page “View Full Drinks Menu” links with the uploaded updated menu PDF.
+- [x] Add a “View Our Wine Menu” link to the Drinks page for the uploaded wine PDF.
