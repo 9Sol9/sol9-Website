@@ -11,6 +11,7 @@ const DIDOT = { fontFamily: "'Cormorant Infant', serif" } as const;
 const JOST = { fontFamily: "'Jost', sans-serif" } as const;
 const BODY = { fontFamily: "'Fraunces', serif", fontWeight: 300 } as const;
 const drinkMenuUrl = import.meta.env.DEV ? "/menus/SOL9_DRINK_MENU.pdf" : drinkMenu.url;
+const wineMenuUrl = import.meta.env.DEV ? "/menus/SOL9_WINE_MENU.pdf" : wineMenu.url;
 
 
 const Drinks = () => (
@@ -71,7 +72,7 @@ const Drinks = () => (
             View Full Drinks Menu <ArrowRight size={12} />
           </a>
           <a
-            href={wineMenu.url}
+            href={wineMenuUrl}
             target="_blank"
             rel="noopener noreferrer"
             style={JOST}
