@@ -113,6 +113,15 @@ const Drinks = () => (
         >
           View Drinks Menu <ArrowRight size={11} />
         </a>
+        <a
+          href={wineMenuUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={JOST}
+          className="flex w-fit mx-auto mt-4 items-center gap-3 text-[#9B7A40] text-[9px] tracking-[0.32em] uppercase border-b border-[#9B7A40]/35 pb-1 hover:border-[#9B7A40] transition-colors duration-200"
+        >
+          View Wine Menu <ArrowRight size={11} />
+        </a>
       </div>
     </section>
 
