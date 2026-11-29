@@ -4,6 +4,7 @@ import { trackReservationStart } from "@/lib/analytics";
 import SEO from "@/components/SEO";
 import { seoConfig } from "@/lib/seoData";
 import WeeklyCarousel from "@/components/WeeklyCarousel";
+import christmasSol from "@/assets/SOL9_Festive_Upstairs_1080x480.png.asset.json";
 import liveMusicBand from "@/assets/live-music-band.jpg.asset.json";
 import openBar from "@/assets/The_Open_Bar.jpg.asset.json";
 import openKitchen from "@/assets/The_Open_Kitchen.jpg.asset.json";
@@ -926,7 +927,7 @@ export default Home;
 
 // ─── Featured Event — Live Music Band ─────────────────────────────────────────
 const OPENING_EVENTS: {
-  date: string; day: string; time: string; title: string; desc: string; img: string; link: string;
+  date: string; day: string; time: string; title: string; desc: string; img: string; link: string; fallbackImg?: string;
   schedule?: { time: string; label: string }[]; extra?: string;
 }[] = [
   {
@@ -937,6 +938,16 @@ const OPENING_EVENTS: {
     desc: "Live music every Saturday night at SOL9. NALA RED9 BAND brings soulful sounds to the house from 6 PM to 9 PM.",
     img: liveMusicBand.url,
     link: "#reservations",
+  },
+  {
+    date: "FESTIVE MENU",
+    day: "",
+    time: "",
+    title: "Christmas SOL",
+    desc: "Explore the Christmas SOL festive menu.",
+    img: christmasSol.url,
+    fallbackImg: "/images/SOL9_Festive_Upstairs_1080x480.png",
+    link: "https://www.sevenrooms.com/experiences/solgroupfoodandbeveragecoltd/christmas-soul-the-festive-menu-5057061453021184",
   },
 ];
 
@@ -982,6 +993,12 @@ function GrandOpeningCalendar() {
         >
           {OPENING_EVENTS.map((e, i) => (
             <img key={e.title} src={e.img} alt={e.title} loading="lazy"
+              onError={(event) => {
+                if (e.fallbackImg && !event.currentTarget.dataset.fallbackApplied) {
+                  event.currentTarget.dataset.fallbackApplied = "true";
+                  event.currentTarget.src = e.fallbackImg;
+                }
+              }}
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === active ? "opacity-60 group-hover:opacity-70" : "opacity-0"}`} />
           ))}
           <div className="absolute inset-0" style={{ background: "linear-gradient(to top, rgba(17,17,16,0.94) 0%, rgba(17,17,16,0.35) 50%, transparent 100%)" }} />
@@ -1043,7 +1060,11 @@ function GrandOpeningCalendar() {
                 className={`h-1 rounded-full transition-all duration-300 ${i === active ? "w-7 bg-[#9B7A40]" : "w-2 bg-[#EDE8DC]/25 hover:bg-[#EDE8DC]/50"}`} />
             ))}
           </div>
-          <a href={OPENING_EVENTS[active].link} target="_blank" rel="noopener noreferrer" style={{ fontFamily: "'Jost', sans-serif" }}
+          <a href={OPENING_EVENTS[active].link} target="_blank" rel="noopener noreferrer"
+            onClick={() => {
+              if (OPENING_EVENTS[active].link.startsWith("https://www.sevenrooms.com/")) trackReservationStart();
+            }}
+            style={{ fontFamily: "'Jost', sans-serif" }}
             className="px-7 py-3 bg-[#9B7A40] text-[#111110] text-[9px] sm:text-[10px] tracking-[0.2em] uppercase hover:bg-[#B8914D] transition-colors">
             RESERVE NOW
           </a>
