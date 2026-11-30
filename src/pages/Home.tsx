@@ -931,6 +931,16 @@ const OPENING_EVENTS: {
   schedule?: { time: string; label: string }[]; extra?: string;
 }[] = [
   {
+    date: "FESTIVE MENU",
+    day: "",
+    time: "",
+    title: "Christmas SOL",
+    desc: "From 24 - 26 December, we celebrate the season with five courses rooted in the flavours of Southern European dining. Reservations are now open.",
+    img: christmasSol.url,
+    fallbackImg: "/images/SOL9_Festive_Upstairs_1080x480.png",
+    link: "https://www.sevenrooms.com/experiences/solgroupfoodandbeveragecoltd/christmas-soul-the-festive-menu-5057061453021184",
+  },
+  {
     date: "LIVE MUSIC",
     day: "Every Saturday",
     time: "6 PM - 9 PM",
@@ -938,16 +948,6 @@ const OPENING_EVENTS: {
     desc: "Live music every Saturday night at SOL9. NALA RED9 BAND brings soulful sounds to the house from 6 PM to 9 PM.",
     img: liveMusicBand.url,
     link: "#reservations",
-  },
-  {
-    date: "FESTIVE MENU",
-    day: "",
-    time: "",
-    title: "Christmas SOL",
-    desc: "Explore the Christmas SOL festive menu.",
-    img: christmasSol.url,
-    fallbackImg: "/images/SOL9_Festive_Upstairs_1080x480.png",
-    link: "https://www.sevenrooms.com/experiences/solgroupfoodandbeveragecoltd/christmas-soul-the-festive-menu-5057061453021184",
   },
 ];
 
