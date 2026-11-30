@@ -1103,13 +1103,12 @@ function ReservationsEmbed() {
 
         <h2 style={{ fontFamily: "'Cormorant Infant', serif", fontSize: "clamp(2.25rem, 7vw, 4.75rem)", lineHeight: 1.05 }}
           className="text-[#F5F0E8] font-light">
-          Be Among the First
-          <span className="block italic">to Experience SOL9</span>
+          Your table is waiting.
         </h2>
 
         <p style={{ fontFamily: "'Jost', sans-serif" }}
           className="mx-auto mt-7 max-w-2xl text-[#B9B3A6] text-[13px] sm:text-[15px] leading-[1.75]">
-          Reservations are now available{"\n"}Secure your table and experience SOL9
+          Let the SOL set the tone.
         </p>
 
         <button
@@ -1118,7 +1117,7 @@ function ReservationsEmbed() {
           style={{ fontFamily: "'Jost', sans-serif" }}
           className="inline-block mt-10 px-12 sm:px-16 py-5 bg-[#B08A4A] text-[#111110] text-[10px] sm:text-[12px] tracking-[0.28em] uppercase hover:bg-[#C9A559] transition-colors duration-300"
         >
-          RESERVE A TABLE
+          RESERVE YOUR TABLE
         </button>
 
         <div className="mt-16 sm:mt-20 pt-12 border-t border-[#EDE8DC]/12">
