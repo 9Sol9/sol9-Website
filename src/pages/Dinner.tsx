@@ -48,6 +48,8 @@ const Dinner = () => (
       </div>
     </section>
 
+    <TheMenu showIntro={false} />
+
     <section className="bg-[#111110] border-y border-[#EDE8DC]/10 px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
       <div className="max-w-7xl mx-auto grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
         <div className="relative aspect-[16/9] overflow-hidden">
@@ -86,8 +88,6 @@ const Dinner = () => (
         </div>
       </div>
     </section>
-
-    <TheMenu showIntro={false} />
 
     <SiteFooter />
   </div>
