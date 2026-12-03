@@ -7,7 +7,7 @@ declare global {
 }
 
 export function trackReservationStart() {
-  if (typeof window !== "undefined" && typeof window.gtag === "function") {
+  if (typeof window !== "undefined" && window.location.origin === "https://solgroup.co.th" && typeof window.gtag === "function") {
     window.gtag("event", "reservation_start", { page_path: window.location.pathname });
   }
 }

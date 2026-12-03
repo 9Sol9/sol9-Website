@@ -2,13 +2,20 @@
 <html lang="en">
   <head>
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZ082CKN70"></script>
     <script>
+      // Only the verified HTTPS production origin may load or initialise GA4.
+      // Keep the loader inside this guard so previews make no GA script request.
+      if (window.location.origin === 'https://solgroup.co.th') {
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-PZ082CKN70');
 
-      gtag('config', 'G-PZ082CKN70');
+      const analyticsScript = document.createElement('script');
+      analyticsScript.async = true;
+      analyticsScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-PZ082CKN70';
+      document.head.appendChild(analyticsScript);
+      }
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -52,6 +59,8 @@
       <input type="hidden" name="form-name" value="notify" />
       <input type="hidden" name="bot-field" />
       <input type="email" name="email" />
+      <input type="checkbox" name="consent" value="yes" />
+      <input type="hidden" name="consent-version" value="sol9-newsletter-v1" />
     </form>
 
     <div id="root"></div>
