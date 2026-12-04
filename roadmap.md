@@ -10,3 +10,8 @@
 - [x] Replace the Dinner page “View Full Menu” file with the uploaded updated menu PDF.
 - [x] Replace both Drinks page “View Full Drinks Menu” links with the uploaded updated menu PDF.
 - [x] Add a “View Our Wine Menu” link to the Drinks page for the uploaded wine PDF.
+- [ ] Remove the festive promotion from the Dinner page.
+- [ ] Add the dedicated Christmas SOL page with the provided copy, menu artwork, booking link, and dining notes.
+- [ ] Add Christmas SOL to shared desktop and mobile navigation.
+- [ ] Include the Christmas SOL page in route metadata, canonicals, and the generated sitemap.
+- [ ] Test the stated date and price, then verify the page, navigation, and production build.
