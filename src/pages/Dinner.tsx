@@ -1,12 +1,8 @@
 import SEO from "@/components/SEO";
 import SiteFooter from "@/components/SiteFooter";
 import { seoConfig } from "@/lib/seoData";
-import { trackReservationStart } from "@/lib/analytics";
 import { Nav, TheMenu } from "./Home";
-import christmasSol from "@/assets/SOL9_Festive_Upstairs_1080x480.png.asset.json";
 import sharingTable from "@/assets/sol9-sharing-table.jpg.asset.json";
-
-const CHRISTMAS_SOL_URL = "https://www.sevenrooms.com/experiences/solgroupfoodandbeveragecoltd/christmas-soul-the-festive-menu-5057061453021184";
 
 const DIDOT = { fontFamily: "'Cormorant Infant', serif" } as const;
 const JOST = { fontFamily: "'Jost', sans-serif" } as const;
@@ -49,45 +45,6 @@ const Dinner = () => (
     </section>
 
     <TheMenu showIntro={false} />
-
-    <section className="bg-[#111110] border-y border-[#EDE8DC]/10 px-5 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
-      <div className="max-w-7xl mx-auto grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-        <div className="relative aspect-[16/9] overflow-hidden">
-          <img
-            src={christmasSol.url}
-            alt="Festive dining table at SOL9 with candlelight and a Christmas tree"
-            className="h-full w-full object-cover"
-            onError={(event) => {
-              if (!event.currentTarget.dataset.fallbackApplied) {
-                event.currentTarget.dataset.fallbackApplied = "true";
-                event.currentTarget.src = "/images/SOL9_Festive_Upstairs_1080x480.png";
-              }
-            }}
-          />
-        </div>
-        <div className="text-center lg:text-left">
-          <p style={JOST} className="mb-3 text-[9px] uppercase tracking-[0.4em] text-[#9B7A40] sm:text-[10px]">
-            A festive experience
-          </p>
-          <h2 style={{ ...DIDOT, fontSize: "clamp(2rem, 4vw, 3.75rem)", lineHeight: 1.08 }} className="mb-5 text-[#EDE8DC]">
-            Christmas SOL: <em className="text-[#9B7A40]">The Festive Menu</em>
-          </h2>
-          <p style={BODY} className="mx-auto mb-7 max-w-xl text-sm leading-[1.85] text-[#C8B99A] sm:text-base lg:mx-0">
-            From 24 - 26 December, we celebrate the season with five courses rooted in the flavours of Southern European dining. Reservations are now open.
-          </p>
-          <a
-            href={CHRISTMAS_SOL_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={trackReservationStart}
-            style={JOST}
-            className="inline-flex min-h-12 items-center justify-center bg-[#9B7A40] px-7 py-3 text-[9px] uppercase tracking-[0.2em] text-[#111110] transition-colors hover:bg-[#B8914D] sm:text-[10px]"
-          >
-            Reserve the festive menu
-          </a>
-        </div>
-      </div>
-    </section>
 
     <SiteFooter />
   </div>

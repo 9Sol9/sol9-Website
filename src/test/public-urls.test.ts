@@ -5,6 +5,7 @@ import { resolveMetadata } from '../lib/metadata';
 describe('final public URLs', () => {
   it.each([
     ['dinner', 'https://solgroup.co.th/dinner/'],
+    ['christmasSol', 'https://solgroup.co.th/christmas-sol/'],
     ['drinks', 'https://solgroup.co.th/drinks/'],
     ['contact', 'https://solgroup.co.th/contact/'],
   ] as const)('%s canonical and WebPage identity use the final URL', (page, url) => {

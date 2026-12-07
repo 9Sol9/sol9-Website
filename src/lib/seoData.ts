@@ -144,6 +144,11 @@ export const seoConfig = {
     description: 'Explore dinner at SOL9 in Thonglor, Bangkok. Discover Mediterranean and Southern European dishes made to share, and view the full dinner menu.',
     canonical: 'https://solgroup.co.th/dinner/',
   },
+  christmasSol: {
+    title: 'Christmas SOL | The Festive Menu at SOL9',
+    description: 'Celebrate Christmas SOL at SOL9 in Thonglor with a five-course festive menu on 24–26 December 2026. Reserve your table.',
+    canonical: 'https://solgroup.co.th/christmas-sol/',
+  },
   drinks: {
     title: 'Drinks Menu | Cocktails & Wine at SOL9 Thonglor',
     description: 'Discover cocktails, aperitivo classics, curated wines and cold beers at The Open Bar at SOL9 in Thonglor, Bangkok. View the full drinks menu.',

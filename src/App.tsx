@@ -9,6 +9,7 @@ import Contact from "./pages/Contact";
 import Home from "./pages/Home";
 import Dinner from "./pages/Dinner";
 import Drinks from "./pages/Drinks";
+import ChristmasSol from "./pages/ChristmasSol";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ export const SiteRoutes = () => (
     <Route path="/" element={<Home />} />
     <Route path="/contact" element={<Contact />} />
     <Route path="/dinner" element={<Dinner />} />
+    <Route path="/christmas-sol/" element={<ChristmasSol />} />
     <Route path="/drinks" element={<Drinks />} />
     {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
     <Route path="*" element={<NotFound />} />

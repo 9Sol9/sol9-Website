@@ -49,6 +49,7 @@ const SECTIONS = [
 // Header/footer navigation — points to dedicated pages
 export const NAV_LINKS = [
   { label: "Dinner",    href: "/dinner/" },
+  { label: "Christmas SOL", href: "/christmas-sol/" },
   { label: "Drinks",    href: "/drinks/" },
   { label: "Find Us",   href: "/contact/" },
 ];
