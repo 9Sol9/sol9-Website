@@ -14,4 +14,5 @@
 - [ ] Add the dedicated Christmas SOL page with the provided copy, menu artwork, booking link, and dining notes.
 - [ ] Add Christmas SOL to shared desktop and mobile navigation.
 - [ ] Include the Christmas SOL page in route metadata, canonicals, and the generated sitemap.
+- [ ] Remove the “Opening” label, use the new festive dining photo as the page header, and replace the blue background with the site's neutral dark surface.
 - [ ] Test the stated date and price, then verify the page, navigation, and production build.

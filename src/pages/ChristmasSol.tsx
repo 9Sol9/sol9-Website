@@ -2,44 +2,61 @@ import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import SiteFooter from "@/components/SiteFooter";
 import festiveMenuArtwork from "@/assets/SOL9_Festive_Menu.png.asset.json";
+import festiveDiningRoom from "@/assets/SOL9_Festive_Upstairs_1080x480-2.png.asset.json";
 import { trackReservationStart } from "@/lib/analytics";
 import { CHRISTMAS_SOL } from "@/lib/christmasSol";
 import { seoConfig } from "@/lib/seoData";
 import { Nav } from "./Home";
 
 const ChristmasSol = () => (
-  <div className="min-h-screen overflow-x-hidden bg-primary text-primary-foreground">
+  <div className="min-h-screen overflow-x-hidden bg-sol-night text-off-white">
     <SEO {...seoConfig.christmasSol} />
     <Nav />
 
-    <main className="pt-16 sm:pt-20">
-      <section aria-labelledby="christmas-sol-title" className="border-b border-primary-foreground/10 py-10 sm:py-16 lg:py-20">
+    <main>
+      <header aria-labelledby="christmas-sol-title" className="dark-section relative isolate flex min-h-[55vh] items-end overflow-hidden bg-sol-night pt-20 sm:min-h-[60vh] sm:pt-24">
+        <img
+          src={festiveDiningRoom.url}
+          alt="Festive dining room at SOL9 set for Christmas"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          onError={(event) => {
+            if (!event.currentTarget.dataset.fallbackApplied) {
+              event.currentTarget.dataset.fallbackApplied = "true";
+              event.currentTarget.src = "/images/SOL9_Festive_Upstairs_1080x480-2.png";
+            }
+          }}
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-sol-night/45" />
+        <div className="container-wide relative z-10 pb-10 sm:pb-14">
+          <h1 id="christmas-sol-title" className="font-display text-5xl font-normal leading-none text-off-white sm:text-6xl lg:text-7xl">
+            Christmas SOL
+          </h1>
+          <p className="mt-4 font-ui text-sm text-off-white sm:text-base">
+            The Festive Menu · {CHRISTMAS_SOL.dates}
+          </p>
+        </div>
+      </header>
+
+      <section aria-labelledby="christmas-opening-title" className="dark-section border-b border-primary-foreground/10 bg-sol-night py-12 sm:py-16 lg:py-20">
         <div className="container-wide grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)] lg:gap-16">
           <div>
-            <p className="mb-3 font-ui text-xs uppercase tracking-[0.18em] text-highlight">The Festive Menu</p>
-            <h1 id="christmas-sol-title" className="font-display text-5xl font-normal leading-none sm:text-6xl lg:text-7xl">
-              Christmas SOL
-            </h1>
-            <p className="mt-4 font-ui text-sm text-sand">The Festive Menu · {CHRISTMAS_SOL.dates}</p>
-
-            <div className="mt-10 border-t border-primary-foreground/15 pt-7 sm:mt-12">
-              <p className="mb-3 font-ui text-xs uppercase tracking-[0.16em] text-highlight">Opening</p>
-              <h2 className="mb-5 font-display text-3xl leading-tight sm:text-4xl">Three nights, one menu.</h2>
-              <div className="max-w-2xl space-y-4 font-serif text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
-                {CHRISTMAS_SOL.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              </div>
-              <p className="mt-7 font-ui text-sm text-sand">Five courses · {CHRISTMAS_SOL.price}</p>
-              <Button asChild size="lg" className="mt-5 h-auto min-h-12 rounded-none bg-highlight px-7 py-3 font-ui text-sm font-medium text-primary hover:bg-highlight/90">
-                <a
-                  href={CHRISTMAS_SOL.bookingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={trackReservationStart}
-                >
-                  Reserve your table
-                </a>
-              </Button>
+            <h2 id="christmas-opening-title" className="mb-5 font-display text-3xl leading-tight text-off-white sm:text-4xl">
+              Three nights, one menu.
+            </h2>
+            <div className="max-w-2xl space-y-4 font-serif text-base leading-relaxed text-off-white/85 sm:text-lg">
+              {CHRISTMAS_SOL.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
+            <p className="mt-7 font-ui text-sm text-sand">Five courses · {CHRISTMAS_SOL.price}</p>
+            <Button asChild size="lg" className="mt-5 h-auto min-h-12 rounded-none bg-highlight px-7 py-3 font-ui text-sm font-medium text-primary hover:bg-highlight/90">
+              <a
+                href={CHRISTMAS_SOL.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={trackReservationStart}
+              >
+                Reserve your table
+              </a>
+            </Button>
           </div>
 
           <figure className="mx-auto w-full max-w-[28rem]">

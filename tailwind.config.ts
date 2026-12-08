@@ -66,6 +66,7 @@ export default {
           DEFAULT: "hsl(var(--navy))",
           muted: "hsl(var(--navy-muted))",
         },
+        "sol-night": "hsl(var(--sol-night))",
         charcoal: "hsl(var(--navy-deep))",
         "off-white": "hsl(var(--off-white))",
         ivory: "hsl(var(--ivory))",

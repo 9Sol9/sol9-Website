@@ -41,6 +41,7 @@
     --navy-deep: 216 33% 15%;          /* #1A2433 charcoal / evening mode */
     --navy: 213 28% 25%;               /* #2D3B50 primary brand */
     --navy-muted: 213 26% 31%;         /* #3a4a63 */
+    --sol-night: 60 3% 6.5%;            /* Neutral near-black used by existing page surfaces */
 
     /* Ivory / Cream / Sand: 25-30% of visual weight */
     --off-white: 42 30% 90%;           /* #EDE8DC ivory (kept token name) */
