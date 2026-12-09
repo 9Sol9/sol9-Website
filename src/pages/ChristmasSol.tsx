@@ -41,7 +41,7 @@ const ChristmasSol = () => (
         <div className="container-wide grid items-center gap-10 md:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)] lg:gap-16">
           <div>
             <h2 id="christmas-opening-title" className="mb-5 font-display text-3xl leading-tight text-off-white sm:text-4xl">
-              Three nights, one menu.
+              5-Course Christmas Menu
             </h2>
             <div className="max-w-2xl space-y-4 font-serif text-base leading-relaxed text-off-white/85 sm:text-lg">
               {CHRISTMAS_SOL.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
@@ -75,23 +75,23 @@ const ChristmasSol = () => (
         </div>
       </section>
 
-      <section aria-labelledby="christmas-menu-title" className="bg-background py-14 text-foreground sm:py-20">
-        <div className="container-wide">
-          <h2 id="christmas-menu-title" className="mb-10 font-display text-4xl sm:mb-14 sm:text-5xl">The menu</h2>
-          <div className="grid gap-x-14 gap-y-10 md:grid-cols-2">
+      <section aria-labelledby="christmas-menu-title" className="dark-section bg-sol-night py-14 text-off-white sm:py-20">
+        <div className="container-narrow">
+          <h2 id="christmas-menu-title" className="mb-10 text-center font-display text-4xl text-off-white sm:mb-14 sm:text-5xl">The menu</h2>
+          <div className="space-y-10">
             {CHRISTMAS_SOL.menu.map((section) => (
-              <section key={section.heading} aria-label={section.heading} className="border-t border-border pt-5">
-                <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h3 className="font-display text-2xl sm:text-3xl">{section.heading}</h3>
-                  {section.chooseOne && <span className="font-ui text-xs text-muted-foreground">(choose one)</span>}
+              <section key={section.heading} aria-label={section.heading} className="border-t border-primary-foreground/15 pt-5 text-center">
+                <div className="mb-5 flex flex-col items-center gap-1">
+                  <h3 className="font-display text-2xl text-off-white sm:text-3xl">{section.heading}</h3>
+                  {section.chooseOne && <span className="font-ui text-xs text-off-white/70">(choose one)</span>}
                 </div>
                 <div className="space-y-3">
                   {section.dishes.map((dish, index) => (
                     <div key={dish.name}>
                       {section.chooseOne && index > 0 && <p className="mb-2 font-ui text-sm text-highlight">or</p>}
                       <p className="font-serif text-base leading-relaxed sm:text-lg">
-                        <span className="font-medium">{dish.name}</span>
-                        <span className="text-muted-foreground"> · {dish.description}</span>
+                        <span className="font-medium text-off-white">{dish.name}</span>
+                        <span className="text-off-white/70"> · {dish.description}</span>
                       </p>
                     </div>
                   ))}
@@ -100,8 +100,8 @@ const ChristmasSol = () => (
             ))}
           </div>
 
-          <aside aria-label="Dining information" className="mt-12 border-t border-border pt-8 sm:mt-16">
-            <div className="max-w-4xl space-y-3 font-serif text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <aside aria-label="Dining information" className="mt-12 border-t border-primary-foreground/15 pt-8 text-center sm:mt-16">
+            <div className="mx-auto max-w-4xl space-y-3 font-serif text-sm leading-relaxed text-off-white/75 sm:text-base">
               {CHRISTMAS_SOL.notes.map((note) => <p key={note}>{note}</p>)}
             </div>
           </aside>
