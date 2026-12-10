@@ -13,4 +13,12 @@ describe('Christmas SOL offer details', () => {
   it('links reservations to the Christmas SOL SevenRooms experience', () => {
     expect(CHRISTMAS_SOL.bookingUrl).toBe('https://www.sevenrooms.com/experiences/solgroupfoodandbeveragecoltd/christmas-soul-the-festive-menu-5057061453021184');
   });
+
+  it('uses the requested THB 270++ per-cocktail price', () => {
+    expect(CHRISTMAS_SOL.cocktailPrice).toBe('THB 270++ per cocktail');
+  });
+
+  it('makes the festive cocktails available throughout December', () => {
+    expect(CHRISTMAS_SOL.cocktailAvailability).toBe('Available all December');
+  });
 });

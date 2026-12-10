@@ -17,3 +17,5 @@
 - [x] Remove the “Opening” label, use the new festive dining photo as the page header, and replace the blue background with the site's neutral dark surface.
 - [x] Set the menu heading to “5-Course Christmas Menu” and style the menu in one centered ivory-on-black section.
 - [x] Test the stated date and price, then verify the page, navigation, and production build.
+- [x] Replace the Christmas SOL opening line with “come home to SOL9 this Christmas.”
+- [x] Add the Festive Cocktails section, artwork, December availability, and THB 270++ price below the festive food menu.

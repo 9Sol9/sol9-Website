@@ -1,6 +1,7 @@
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import SiteFooter from "@/components/SiteFooter";
+import festiveCocktailArtwork from "@/assets/Festive_Cocktails_A5.png.asset.json";
 import festiveMenuArtwork from "@/assets/SOL9_Festive_Menu.png.asset.json";
 import festiveDiningRoom from "@/assets/SOL9_Festive_Upstairs_1080x480-2.png.asset.json";
 import { trackReservationStart } from "@/lib/analytics";
@@ -105,6 +106,50 @@ const ChristmasSol = () => (
               {CHRISTMAS_SOL.notes.map((note) => <p key={note}>{note}</p>)}
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section aria-labelledby="christmas-cocktails-title" className="dark-section border-t border-primary-foreground/10 bg-sol-night py-14 text-off-white sm:py-20 md:pt-32">
+        <div className="container-wide grid items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(18rem,1.1fr)] lg:gap-16">
+          <div className="mx-auto w-full max-w-xl">
+            <h2 id="christmas-cocktails-title" className="mb-5 font-display text-4xl text-off-white sm:text-5xl">
+              Festive Cocktails
+            </h2>
+            <p className="mb-3 font-serif text-lg leading-relaxed text-off-white sm:text-xl">
+              {CHRISTMAS_SOL.cocktailIntroduction}
+            </p>
+            <p className="mb-5 font-serif text-base leading-relaxed text-off-white/80 sm:text-lg">
+              {CHRISTMAS_SOL.cocktailMenuIntroduction}
+            </p>
+            <ul className="mb-6 border-t border-primary-foreground/15">
+              {CHRISTMAS_SOL.cocktails.map((cocktail) => (
+                <li key={cocktail.name} className="border-b border-primary-foreground/15 py-3 font-display text-xl text-off-white sm:text-2xl">
+                  <span aria-hidden="true" className="mr-2">{cocktail.icon}</span>
+                  {cocktail.name}
+                </li>
+              ))}
+            </ul>
+            <p className="font-ui text-sm text-sand sm:text-base">
+              {CHRISTMAS_SOL.cocktailAvailability} <span aria-hidden="true">|</span> {CHRISTMAS_SOL.cocktailPrice}
+            </p>
+            <p className="mt-3 font-serif text-base leading-relaxed text-off-white/80 sm:text-lg">
+              {CHRISTMAS_SOL.cocktailClosing}
+            </p>
+          </div>
+
+          <figure className="mx-auto w-full max-w-[32rem]">
+            <img
+              src={festiveCocktailArtwork.url}
+              alt="SOL9 festive cocktail menu featuring Snowfall in the Garden, Silent Night, Golden Light, Evergreen Christmas, and The Red Letter"
+              className="h-auto w-full object-contain"
+              onError={(event) => {
+                if (!event.currentTarget.dataset.fallbackApplied) {
+                  event.currentTarget.dataset.fallbackApplied = "true";
+                  event.currentTarget.src = "/images/Festive_Cocktails_A5.png";
+                }
+              }}
+            />
+          </figure>
         </div>
       </section>
     </main>

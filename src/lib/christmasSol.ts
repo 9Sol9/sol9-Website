@@ -9,6 +9,11 @@ export type ChristmasSolSection = {
   dishes: ChristmasSolDish[];
 };
 
+export type ChristmasSolCocktail = {
+  icon: string;
+  name: string;
+};
+
 export type ChristmasSolContent = {
   dates: string;
   price: string;
@@ -16,6 +21,12 @@ export type ChristmasSolContent = {
   introduction: [string, string];
   menu: ChristmasSolSection[];
   notes: string[];
+  cocktailIntroduction: string;
+  cocktailMenuIntroduction: string;
+  cocktails: ChristmasSolCocktail[];
+  cocktailAvailability: string;
+  cocktailPrice: string;
+  cocktailClosing: string;
 };
 
 export const CHRISTMAS_SOL: ChristmasSolContent = {
@@ -24,7 +35,7 @@ export const CHRISTMAS_SOL: ChristmasSolContent = {
   bookingUrl: "https://www.sevenrooms.com/experiences/solgroupfoodandbeveragecoltd/christmas-soul-the-festive-menu-5057061453021184",
   introduction: [
     "From 24 to 26 December, the kitchen serves one festive menu made to be lingered over: five courses of soulfood from our chef's heart, rooted in Southern European cooking.",
-    "Gather your favourite people, raise a glass, and let the SOL set the tone.",
+    "Gather your favourite people, raise a glass, and come home to SOL9 this Christmas.",
   ],
   menu: [
     {
@@ -71,4 +82,15 @@ export const CHRISTMAS_SOL: ChristmasSolContent = {
     "Walk-ins are welcome for drinks only, subject to space. Dining is by reservation.",
     "Bringing a bottle? Corkage is THB 1,000 per bottle of wine and THB 1,500 per bottle of spirits.",
   ],
+  cocktailIntroduction: "Four ways to toast the season. 🍸✨",
+  cocktailMenuIntroduction: "The SOL9 Festive Cocktail Menu is now pouring:",
+  cocktails: [
+    { icon: "❄️", name: "Snowfall in the Garden" },
+    { icon: "✨", name: "Silent Night, Golden Light" },
+    { icon: "🎄", name: "Evergreen Christmas" },
+    { icon: "💌", name: "The Red Letter" },
+  ],
+  cocktailAvailability: "Available all December",
+  cocktailPrice: "THB 270++ per cocktail",
+  cocktailClosing: "Christmas in a glass, now pouring at SOL9",
 };
