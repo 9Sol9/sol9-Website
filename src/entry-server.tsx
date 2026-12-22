@@ -8,7 +8,7 @@ import { seoConfig } from './lib/seoData';
 import type { Metadata } from './lib/metadata';
 export { applyMetadata } from './lib/metadata';
 
-export const publicRoutes = [seoConfig.home, seoConfig.dinner, seoConfig.christmasSol, seoConfig.drinks, seoConfig.contact].map(page => new URL(page.canonical).pathname);
+export const publicRoutes = [seoConfig.home, seoConfig.dinner, seoConfig.drinks, seoConfig.contact].map(page => new URL(page.canonical).pathname);
 
 export function render(url: string) {
   const collector: { metadata?: Metadata } = {};

@@ -4,7 +4,6 @@ import { trackReservationStart } from "@/lib/analytics";
 import SEO from "@/components/SEO";
 import { seoConfig } from "@/lib/seoData";
 import WeeklyCarousel from "@/components/WeeklyCarousel";
-import christmasSol from "@/assets/SOL9_Festive_Upstairs_1080x480.png.asset.json";
 import liveMusicBand from "@/assets/live-music-band.jpg.asset.json";
 import openBar from "@/assets/The_Open_Bar.jpg.asset.json";
 import openKitchen from "@/assets/The_Open_Kitchen.jpg.asset.json";
@@ -49,7 +48,6 @@ const SECTIONS = [
 // Header/footer navigation — points to dedicated pages
 export const NAV_LINKS = [
   { label: "Dinner",    href: "/dinner/" },
-  { label: "Christmas SOL", href: "/christmas-sol/" },
   { label: "Drinks",    href: "/drinks/" },
   { label: "Find Us",   href: "/contact/" },
 ];
@@ -931,16 +929,6 @@ const OPENING_EVENTS: {
   date: string; day: string; time: string; title: string; desc: string; img: string; link: string; fallbackImg?: string;
   schedule?: { time: string; label: string }[]; extra?: string;
 }[] = [
-  {
-    date: "FESTIVE MENU",
-    day: "",
-    time: "",
-    title: "Christmas SOL",
-    desc: "From 24 - 26 December, we celebrate the season with five courses rooted in the flavours of Southern European dining. Reservations are now open.",
-    img: christmasSol.url,
-    fallbackImg: "/images/SOL9_Festive_Upstairs_1080x480.png",
-    link: "https://www.sevenrooms.com/experiences/solgroupfoodandbeveragecoltd/christmas-soul-the-festive-menu-5057061453021184",
-  },
   {
     date: "LIVE MUSIC",
     day: "Every Saturday",

@@ -3,12 +3,12 @@ import { readFile, access } from 'node:fs/promises';
 import { JSDOM } from 'jsdom';
 
 const origin = 'https://solgroup.co.th';
-const publicPaths = ['/dinner/', '/christmas-sol/', '/drinks/', '/contact/'];
+const publicPaths = ['/dinner/', '/drinks/', '/contact/'];
 const sitemap = new JSDOM(await readFile('dist/sitemap.xml', 'utf8'), { contentType: 'text/xml' });
 const urls = [...sitemap.window.document.querySelectorAll('loc')].map(node => node.textContent);
 for (const route of publicPaths) assert(urls.includes(origin + route), `${route} missing from sitemap`);
 assert.deepEqual([...urls].sort(), ['/', ...publicPaths].map(route => origin + route).sort());
-const disabled = ['/menu', '/about', '/events', '/spaces', '/team', '/style-guide'];
+const disabled = ['/menu', '/about', '/events', '/spaces', '/team', '/style-guide', '/christmas-sol'];
 const titles = new Set();
 const descriptions = new Set();
 for (const url of urls) {

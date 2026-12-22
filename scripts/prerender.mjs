@@ -16,7 +16,7 @@ try {
   for (const route of [...publicRoutes, '/404']) {
     const { html, metadata } = render(route);
     if (route === '/404') {
-      for (const hidden of ['/menu', '/about', '/events', '/spaces', '/team', '/style-guide']) {
+      for (const hidden of ['/menu', '/about', '/events', '/spaces', '/team', '/style-guide', '/christmas-sol']) {
         const result = render(hidden);
         if (!result.metadata.noindex || result.metadata.title !== metadata.title) {
           throw new Error(`Disabled route still renders a public page: ${hidden}`);
